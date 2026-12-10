@@ -25,7 +25,14 @@ const sections = groups.map((group) => ({
           {section.gods.map((god) => (
             <li>
               <a class="card" href={`/gods/${god.data.slug}/`}>
-                <img src={`/${god.data.portrait}`} alt="" width="864" height="1152" />
+                <img
+                  src={`/${god.data.portrait}`}
+                  alt=""
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span>{god.data.name}</span>
               </a>
             </li>
