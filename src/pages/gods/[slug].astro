@@ -1,5 +1,6 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Portrait from '../../components/Portrait.astro';
 import Base from '../../layouts/Base.astro';
 import { groupHeading } from '../../groups';
 
@@ -12,25 +13,35 @@ export async function getStaticPaths() {
 }
 
 const { god } = Astro.props;
-const { Content } = await render(god);
+const { name, alias, divine_title, domain, voice, prophecies, alt, portrait, tier } = god.data;
 ---
 
-<Base title={god.data.name} description={god.data.epithet ?? `${god.data.name}, of the ${groupHeading(god.data.group)}.`}>
+<Base title={name} description={`${name}, ${divine_title}. ${domain}`}>
   <p class="back"><a href="/">All gods</a></p>
   <article class="god">
-    <img
-      src={`/${god.data.portrait}`}
-      alt={`Portrait of ${god.data.name}`}
-      width="864"
-      height="1152"
+    <Portrait
+      portrait={portrait}
+      alt={alt}
+      sizes="(min-width: 40rem) 22rem, calc(100vw - 2rem)"
+      loading="eager"
+      fetchpriority="high"
     />
     <div>
-      <p class="kicker">{groupHeading(god.data.group)}</p>
-      <h1>{god.data.name}</h1>
-      {god.data.epithet && <p class="epithet">{god.data.epithet}</p>}
-      <div class="prose">
-        <Content />
-      </div>
+      <p class="kicker">{groupHeading(tier)}</p>
+      <h1>{name}</h1>
+      {alias && (
+        <p class="alias">
+          <small>Also known as {alias}</small>
+        </p>
+      )}
+      <p class="epithet">{divine_title}</p>
+      <h2>Rules over</h2>
+      <p>{domain}</p>
+      <p class="voice">{voice}</p>
+      <h2>Channeled Wisdom</h2>
+      <ol class="prophecies">
+        {prophecies.map((line) => <li>{line}</li>)}
+      </ol>
     </div>
   </article>
 </Base>

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Portrait from '../components/Portrait.astro';
 import Base from '../layouts/Base.astro';
 import { groups } from '../groups';
 
@@ -8,9 +9,11 @@ const gods = await getCollection('gods');
 const sections = groups.map((group) => ({
   ...group,
   gods: gods
-    .filter((god) => god.data.group === group.id)
+    .filter((god) => god.data.tier === group.id)
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)),
 }));
+
+const cardSizes = '(max-width: 22rem) 92vw, (min-width: 68rem) 11rem, 16rem';
 ---
 
 <Base title="Pet Pantheon" description="A solemn, entirely serious pantheon of our past and present pets.">
@@ -18,25 +21,27 @@ const sections = groups.map((group) => ({
   <p class="lede">A solemn, entirely serious pantheon of our past and present pets.</p>
 
   {
-    sections.map((section) => (
-      <section class="group">
+    sections.map((section, sectionIndex) => (
+      <section class="group" id={section.id}>
         <h2>{section.heading}</h2>
         <ul class="grid">
-          {section.gods.map((god) => (
-            <li>
-              <a class="card" href={`/gods/${god.data.slug}/`}>
-                <img
-                  src={`/${god.data.portrait}`}
-                  alt=""
-                  width="864"
-                  height="1152"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span>{god.data.name}</span>
-              </a>
-            </li>
-          ))}
+          {section.gods.map((god, godIndex) => {
+            const aboveTheFold = sectionIndex === 0 && godIndex === 0;
+            return (
+              <li>
+                <a class="card" href={`/gods/${god.data.slug}/`}>
+                  <Portrait
+                    portrait={god.data.portrait}
+                    alt={god.data.alt}
+                    sizes={cardSizes}
+                    loading={aboveTheFold ? 'eager' : 'lazy'}
+                    fetchpriority={aboveTheFold ? 'high' : undefined}
+                  />
+                  <span>{god.data.name}</span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </section>
     ))

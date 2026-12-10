@@ -79,6 +79,11 @@ h2 {
   text-decoration: none;
 }
 
+.card picture,
+.god picture {
+  display: block;
+}
+
 .card img {
   display: block;
   width: 100%;
@@ -120,6 +125,31 @@ h2 {
 
 .epithet {
   font-style: italic;
+}
+
+.alias {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.voice {
+  max-width: 40rem;
+  font-style: italic;
+}
+
+.god h2 {
+  margin-bottom: 0.35rem;
+}
+
+.prophecies {
+  max-width: 40rem;
+  margin-top: 0.25rem;
+  padding-left: 1.25rem;
+}
+
+.prophecies li + li {
+  margin-top: 0.85rem;
 }
 
 .prose {
