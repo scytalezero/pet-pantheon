@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light;
+  --text: #1c1917;
+  --muted: #57534e;
+  --line: #d6d3d1;
+  --bg: #fafaf9;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+header,
+main {
+  width: min(68rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+header {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+header a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main {
+  padding: 1.5rem 0 3rem;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.lede {
+  max-width: 40rem;
+  color: var(--muted);
+}
+
+.group {
+  margin-top: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #e7e5e4;
+}
+
+.card span {
+  display: block;
+  padding: 0.5rem 0.65rem 0.7rem;
+}
+
+.back {
+  margin-top: 0;
+}
+
+.god {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.god img {
+  width: 100%;
+  height: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.kicker,
+.epithet {
+  color: var(--muted);
+}
+
+.kicker {
+  margin-bottom: 0.25rem;
+}
+
+.epithet {
+  font-style: italic;
+}
+
+.prose {
+  max-width: 40rem;
+}
+
+@media (min-width: 40rem) {
+  .god {
+    grid-template-columns: minmax(12rem, 22rem) 1fr;
+    align-items: start;
+  }
+}

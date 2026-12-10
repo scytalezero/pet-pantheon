@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { groups } from '../groups';
+
+const gods = await getCollection('gods');
+
+const sections = groups.map((group) => ({
+  ...group,
+  gods: gods
+    .filter((god) => god.data.group === group.id)
+    .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)),
+}));
+---
+
+<Base title="Pet Pantheon" description="A solemn, entirely serious pantheon of our past and present pets.">
+  <h1>Pet Pantheon</h1>
+  <p class="lede">A solemn, entirely serious pantheon of our past and present pets.</p>
+
+  {
+    sections.map((section) => (
+      <section class="group">
+        <h2>{section.heading}</h2>
+        <ul class="grid">
+          {section.gods.map((god) => (
+            <li>
+              <a class="card" href={`/gods/${god.data.slug}/`}>
+                <img src={`/${god.data.portrait}`} alt="" width="864" height="1152" />
+                <span>{god.data.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
