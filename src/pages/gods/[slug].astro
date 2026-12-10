@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { groupHeading } from '../../groups';
+
+export async function getStaticPaths() {
+  const gods = await getCollection('gods');
+  return gods.map((god) => ({
+    params: { slug: god.data.slug },
+    props: { god },
+  }));
+}
+
+const { god } = Astro.props;
+const { Content } = await render(god);
+---
+
+<Base title={god.data.name} description={god.data.epithet ?? `${god.data.name}, of the ${groupHeading(god.data.group)}.`}>
+  <p class="back"><a href="/">All gods</a></p>
+  <article class="god">
+    <img
+      src={`/${god.data.portrait}`}
+      alt={`Portrait of ${god.data.name}`}
+      width="864"
+      height="1152"
+    />
+    <div>
+      <p class="kicker">{groupHeading(god.data.group)}</p>
+      <h1>{god.data.name}</h1>
+      {god.data.epithet && <p class="epithet">{god.data.epithet}</p>}
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>
