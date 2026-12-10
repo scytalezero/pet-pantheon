@@ -55,7 +55,7 @@ video: gods/cthylla.mp4
 
 - `tier` is `living`, `elder`, or `titan` (shown as Living Gods, Elder Gods, and Titans). Section ids on the index match these, so `/#living`, `/#elder`, and `/#titan` land on the right section.
 - `order` sorts gods within a tier.
-- `slug` is the URL: `/gods/<slug>/`. It must match the portrait filename without `.png`, and it must be unique. A duplicate slug fails the build.
+- `slug` is the URL: `/gods/<slug>/`. It must match the portrait filename without `.png`, and it must be unique across every file Astro loads (including subfolders). A duplicate slug fails the build and names each file.
 - `alias` is optional. It is shown small on the god page and is not part of the URL.
 - `divine_title`, `domain`, and `voice` are required. `voice` is one line. `prophecies` is an array of 3 to 5 strings, written in frontmatter.
 - `alt` is required portrait alt text.

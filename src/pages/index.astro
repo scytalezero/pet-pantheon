@@ -1,10 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import Portrait from '../components/Portrait.astro';
+import { getGods } from '../gods';
 import Base from '../layouts/Base.astro';
 import { groups } from '../groups';
+import { thumbWidths } from '../portraits';
 
-const gods = await getCollection('gods');
+const gods = await getGods();
 
 const sections = groups.map((group) => ({
   ...group,
@@ -13,7 +14,15 @@ const sections = groups.map((group) => ({
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)),
 }));
 
-const cardSizes = '(max-width: 22rem) 92vw, (min-width: 68rem) 11rem, 16rem';
+// Matches the auto-fill grid: minmax(9.5rem, 1fr), 1rem gap, main is min(68rem, 100% - 2rem).
+const cardSizes = [
+  '(max-width: 22rem) calc(100vw - 2rem)',
+  '(max-width: 32.5rem) calc((100vw - 3rem) / 2)',
+  '(max-width: 43rem) calc((100vw - 4rem) / 3)',
+  '(max-width: 53.5rem) calc((100vw - 5rem) / 4)',
+  '(max-width: 64rem) calc((100vw - 6rem) / 5)',
+  '10.5rem',
+].join(', ');
 ---
 
 <Base title="Pet Pantheon" description="A solemn, entirely serious pantheon of our past and present pets.">
@@ -29,11 +38,16 @@ const cardSizes = '(max-width: 22rem) 92vw, (min-width: 68rem) 11rem, 16rem';
             const aboveTheFold = sectionIndex === 0 && godIndex === 0;
             return (
               <li>
-                <a class="card" href={`/gods/${god.data.slug}/`}>
+                <a
+                  class="card"
+                  href={`/gods/${god.data.slug}/`}
+                  aria-label={`${god.data.name}, ${god.data.divine_title}`}
+                >
                   <Portrait
                     portrait={god.data.portrait}
-                    alt={god.data.alt}
+                    alt=""
                     sizes={cardSizes}
+                    widths={thumbWidths}
                     loading={aboveTheFold ? 'eager' : 'lazy'}
                     fetchpriority={aboveTheFold ? 'high' : undefined}
                   />

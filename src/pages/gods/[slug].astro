@@ -1,11 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import Portrait from '../../components/Portrait.astro';
+import { getGods } from '../../gods';
 import Base from '../../layouts/Base.astro';
 import { groupHeading } from '../../groups';
+import { heroWidths } from '../../portraits';
 
 export async function getStaticPaths() {
-  const gods = await getCollection('gods');
+  const gods = await getGods();
   return gods.map((god) => ({
     params: { slug: god.data.slug },
     props: { god },
@@ -23,6 +24,7 @@ const { name, alias, divine_title, domain, voice, prophecies, alt, portrait, tie
       portrait={portrait}
       alt={alt}
       sizes="(min-width: 40rem) 22rem, calc(100vw - 2rem)"
+      widths={heroWidths}
       loading="eager"
       fetchpriority="high"
     />

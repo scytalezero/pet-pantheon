@@ -16,10 +16,9 @@ const gods = defineCollection({
   loader: glob({
     pattern: '**/*.md',
     base: './src/content/gods',
-    generateId: ({ entry, data }) => {
-      if (typeof data.slug === 'string' && data.slug.length > 0) return data.slug;
-      return entry.replace(/\.md$/, '');
-    },
+    // Id is the file path, not the slug. Two files can then both load with the
+    // same slug, and getGods() fails the build naming each of them.
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
   }),
   schema: z
     .object({
