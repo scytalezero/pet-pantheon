@@ -14,32 +14,33 @@ const sections = groups.map((group) => ({
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)),
 }));
 
-// Matches the auto-fill grid: minmax(9.5rem, 1fr), 1rem gap, main is min(68rem, 100% - 2rem).
+// Centered flex grid: 2 columns below 40rem, 3 below 64rem, 4 from there up.
 const cardSizes = [
-  '(max-width: 22rem) calc(100vw - 2rem)',
-  '(max-width: 32.5rem) calc((100vw - 3rem) / 2)',
-  '(max-width: 43rem) calc((100vw - 4rem) / 3)',
-  '(max-width: 53.5rem) calc((100vw - 5rem) / 4)',
-  '(max-width: 64rem) calc((100vw - 6rem) / 5)',
-  '10.5rem',
+  '(max-width: 40rem) calc((100vw - 4.5rem) / 2)',
+  '(max-width: 64rem) calc((100vw - 6rem) / 3)',
+  '(max-width: 76rem) 17rem',
+  '17.5rem',
 ].join(', ');
 ---
 
 <Base title="Pet Pantheon" description="A solemn, entirely serious pantheon of our past and present pets.">
-  <h1>Pet Pantheon</h1>
-  <p class="lede">A solemn, entirely serious pantheon of our past and present pets.</p>
+  <div class="hero">
+    <h1>Pet Pantheon</h1>
+    <p class="lede">A solemn, entirely serious pantheon of our past and present pets.</p>
+  </div>
 
   {
     sections.map((section, sectionIndex) => (
-      <section class="group" id={section.id}>
+      <section class="group" id={section.id} data-tier={section.id}>
         <h2>{section.heading}</h2>
         <ul class="grid">
           {section.gods.map((god, godIndex) => {
             const aboveTheFold = sectionIndex === 0 && godIndex === 0;
             return (
-              <li>
+              <li style={`--i:${godIndex}`}>
                 <a
                   class="card"
+                  data-tier={section.id}
                   href={`/gods/${god.data.slug}/`}
                   aria-label={`${god.data.name}, ${god.data.divine_title}`}
                 >
@@ -50,6 +51,7 @@ const cardSizes = [
                     widths={thumbWidths}
                     loading={aboveTheFold ? 'eager' : 'lazy'}
                     fetchpriority={aboveTheFold ? 'high' : undefined}
+                    transitionName={god.data.slug}
                   />
                   <span>{god.data.name}</span>
                 </a>
