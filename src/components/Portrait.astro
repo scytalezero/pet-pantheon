@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import { portraitImage } from '../portraits';
+
+interface Props {
+  portrait: string;
+  alt: string;
+  sizes: string;
+  widths: readonly number[];
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const { portrait, alt, sizes, widths, loading = 'lazy', fetchpriority } = Astro.props;
+const image = portraitImage(portrait);
+const formats = ['avif', 'webp'] as const;
+---
+
+<Picture
+  src={image}
+  formats={[...formats]}
+  fallbackFormat="png"
+  widths={[...widths]}
+  sizes={sizes}
+  alt={alt}
+  width={image.width}
+  height={image.height}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+/>

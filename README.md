@@ -2,7 +2,7 @@
 
 A solemn, entirely serious pantheon of our past and present pets.
 
-Static site built with [Astro](https://astro.build) in static output mode (no server, no adapter). Each god is one Markdown file. Portraits stay in `portraits/` as the original PNGs; the build copies them into the site unchanged.
+Static site built with [Astro](https://astro.build) in static output mode (no server, no adapter). Each god is one Markdown file. Portraits stay in `portraits/` as the original PNGs and are never rewritten. Pages request resized AVIF, WebP, and PNG derivatives from Astro's image pipeline. The build still copies the untouched originals into `dist/portraits/`.
 
 ## Run locally
 
@@ -20,6 +20,7 @@ Production build, then a local preview of the output in `dist/`:
 ```bash
 npm run build
 npm run preview
+npx astro check
 ```
 
 | Setting | Value |
@@ -36,24 +37,34 @@ Add or edit a Markdown file in `src/content/gods/`. One file per god. The index 
 ---
 name: Cthylla
 slug: cthylla
-group: living
+alias: CC
+tier: living
 portrait: portraits/cthylla.png
-order: 1
-epithet: optional tagline
+order: 2
+divine_title: the Contrary Birthright
+domain: 'The word "no," uncaught squirrels, and birthrights claimed retroactively.'
+voice: Cutting, exasperated side-eye delivered as scripture. A critic disguised as an oracle.
+alt: Byzantine gold-leaf icon of Cthylla, a brindle dog in a crimson hood.
+prophecies:
+  - No. Ask again later. The answer will still be no.
+  - I am a great huntress. The squirrel still lives. This is not a contradiction. It is your failure of perception.
+  - Beseech me, and I shall ask my father to look elsewhere.
 video: gods/cthylla.mp4
 ---
-
-The body of this file is the page text.
 ```
 
-- `group` is `living`, `elder`, or `titan` (shown as Living gods, Elder Gods, and Titans).
-- `order` sorts gods within a group.
-- `portrait` is a path under `portraits/`. Put the file there; do not recompress the originals. The dev server and the production build both use that folder.
-- `epithet` is an optional tagline. Leave it out until there is one.
+- `tier` is `living`, `elder`, or `titan` (shown as Living Gods, Elder Gods, and Titans). Section ids on the index match these, so `/#living`, `/#elder`, and `/#titan` land on the right section.
+- `order` sorts gods within a tier.
+- `slug` is the URL: `/gods/<slug>/`. It must match the portrait filename without `.png`, and it must be unique across every file Astro loads (including subfolders). A duplicate slug fails the build and names each file.
+- `alias` is optional. It is shown small on the god page and is not part of the URL.
+- `divine_title`, `domain`, and `voice` are required. `voice` is one line. `prophecies` is an array of 3 to 5 strings, written in frontmatter.
+- `alt` is required portrait alt text.
+- `portrait` is a path under `portraits/`. Put the file there; do not recompress the originals.
 - `video` is an optional path on the separate media host. It is not rendered yet.
-- `slug` is the URL: `/gods/<slug>/`. Prefer a filename that matches the slug (`cthylla.md`).
 
-The three groups and their headings live in `src/groups.ts`.
+The three tiers and their headings live in `src/groups.ts`.
+
+Divine titles, domains, voice lines, and prophecies currently in the repo are Bragi's first draft and still need Bryan's approval.
 
 ## Media
 

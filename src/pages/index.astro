@@ -1,16 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
+import Portrait from '../components/Portrait.astro';
+import { getGods } from '../gods';
 import Base from '../layouts/Base.astro';
 import { groups } from '../groups';
+import { thumbWidths } from '../portraits';
 
-const gods = await getCollection('gods');
+const gods = await getGods();
 
 const sections = groups.map((group) => ({
   ...group,
   gods: gods
-    .filter((god) => god.data.group === group.id)
+    .filter((god) => god.data.tier === group.id)
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)),
 }));
+
+// Matches the auto-fill grid: minmax(9.5rem, 1fr), 1rem gap, main is min(68rem, 100% - 2rem).
+const cardSizes = [
+  '(max-width: 22rem) calc(100vw - 2rem)',
+  '(max-width: 32.5rem) calc((100vw - 3rem) / 2)',
+  '(max-width: 43rem) calc((100vw - 4rem) / 3)',
+  '(max-width: 53.5rem) calc((100vw - 5rem) / 4)',
+  '(max-width: 64rem) calc((100vw - 6rem) / 5)',
+  '10.5rem',
+].join(', ');
 ---
 
 <Base title="Pet Pantheon" description="A solemn, entirely serious pantheon of our past and present pets.">
@@ -18,25 +30,32 @@ const sections = groups.map((group) => ({
   <p class="lede">A solemn, entirely serious pantheon of our past and present pets.</p>
 
   {
-    sections.map((section) => (
-      <section class="group">
+    sections.map((section, sectionIndex) => (
+      <section class="group" id={section.id}>
         <h2>{section.heading}</h2>
         <ul class="grid">
-          {section.gods.map((god) => (
-            <li>
-              <a class="card" href={`/gods/${god.data.slug}/`}>
-                <img
-                  src={`/${god.data.portrait}`}
-                  alt=""
-                  width="864"
-                  height="1152"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span>{god.data.name}</span>
-              </a>
-            </li>
-          ))}
+          {section.gods.map((god, godIndex) => {
+            const aboveTheFold = sectionIndex === 0 && godIndex === 0;
+            return (
+              <li>
+                <a
+                  class="card"
+                  href={`/gods/${god.data.slug}/`}
+                  aria-label={`${god.data.name}, ${god.data.divine_title}`}
+                >
+                  <Portrait
+                    portrait={god.data.portrait}
+                    alt=""
+                    sizes={cardSizes}
+                    widths={thumbWidths}
+                    loading={aboveTheFold ? 'eager' : 'lazy'}
+                    fetchpriority={aboveTheFold ? 'high' : undefined}
+                  />
+                  <span>{god.data.name}</span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </section>
     ))
