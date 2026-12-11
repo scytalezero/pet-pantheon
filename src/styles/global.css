@@ -82,7 +82,8 @@ h1,h2{font-family:var(--font-display);font-weight:600;line-height:1.15;color:var
   border-block:1px solid rgba(209,155,54,.35)}
 
 /* ---------- grid: 4 / 3 / 2, short rows centred ---------- */
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.9rem,2.4vw,2rem);margin:0;padding:0;list-style:none}
+/* Padding keeps the focus ring inside the clip; the negative margin holds the row in place. */
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.9rem,2.4vw,2rem);margin:0 -.75rem;padding:0 .75rem;list-style:none;overflow-x:clip}
 .grid>li{flex:0 0 calc((100% - 6rem)/4);min-width:0}
 @media (max-width:63.99rem){.grid>li{flex-basis:calc((100% - 2*1.5rem)/3)}}
 @media (max-width:40rem){.grid>li{flex-basis:calc((100% - 1rem)/2)}}
@@ -140,6 +141,8 @@ a.card:focus-visible{outline:3px solid var(--gold-200);outline-offset:4px}
 .god[data-tier=living]{--fillet:var(--crimson-lamp)} .god[data-tier=elder]{--fillet:var(--lapis-500)} .god[data-tier=titan]{--fillet:var(--gold-200)}
 .god[data-tier=elder]>picture{outline:1px solid rgba(243,226,176,.55);outline-offset:6px}
 .god[data-tier=titan]>picture::before{content:"";position:absolute;inset:-10% -22%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(43,76,140,.95),rgba(31,58,107,.8) 62%,transparent)}
+/* Below the sticky breakpoint, clip the mandorla inside the article without covering the focus ring. */
+@media (max-width:55.99rem){.god[data-tier=titan]{overflow-x:clip;padding-inline:.75rem;margin-inline:-.75rem}}
 @media (min-width:56rem){.god{grid-template-columns:minmax(18rem,28rem) 1fr;gap:4rem}.god>picture{position:sticky;top:1.5rem}}
 .god h1{font-family:var(--font-wordmark);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(2.4rem,6vw,4rem);color:var(--gold-200);text-shadow:0 0 2rem rgba(255,190,80,.3);margin-top:.2rem}
 .kicker{display:inline-flex;align-items:center;gap:.7rem;margin:0;font-family:var(--font-display);font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:.82rem;color:var(--text-muted)}
