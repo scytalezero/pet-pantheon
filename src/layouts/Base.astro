@@ -15,7 +15,18 @@ const pageTitle = title === 'Pet Pantheon' ? title : `${title} · Pet Pantheon`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#EBDDB5" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+      href="/fonts/UncialAntiqua-Regular.woff2"
+    />
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
   </head>
@@ -26,5 +37,8 @@ const pageTitle = title === 'Pet Pantheon' ? title : `${title} · Pet Pantheon`;
     <main>
       <slot />
     </main>
+    <script>
+      import '../scripts/reveal.ts';
+    </script>
   </body>
 </html>
