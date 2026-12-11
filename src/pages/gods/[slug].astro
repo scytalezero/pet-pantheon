@@ -19,7 +19,7 @@ const { name, alias, divine_title, domain, voice, prophecies, alt, portrait, tie
 
 <Base title={name} description={`${name}, ${divine_title}. ${domain}`}>
   <p class="back"><a href="/">All gods</a></p>
-  <article class="god">
+  <article class="god" data-tier={tier}>
     <Portrait
       portrait={portrait}
       alt={alt}
@@ -27,6 +27,7 @@ const { name, alias, divine_title, domain, voice, prophecies, alt, portrait, tie
       widths={heroWidths}
       loading="eager"
       fetchpriority="high"
+      transitionName={god.data.slug}
     />
     <div>
       <p class="kicker">{groupHeading(tier)}</p>

@@ -9,11 +9,17 @@ interface Props {
   widths: readonly number[];
   loading?: 'eager' | 'lazy';
   fetchpriority?: 'high' | 'low' | 'auto';
+  transitionName?: string;
 }
 
-const { portrait, alt, sizes, widths, loading = 'lazy', fetchpriority } = Astro.props;
+const { portrait, alt, sizes, widths, loading = 'lazy', fetchpriority, transitionName } = Astro.props;
 const image = portraitImage(portrait);
 const formats = ['avif', 'webp'] as const;
+const pictureAttributes = transitionName
+  ? {
+      style: `view-transition-name: portrait-${transitionName}; view-transition-class: portrait`,
+    }
+  : undefined;
 ---
 
 <Picture
@@ -28,4 +34,5 @@ const formats = ['avif', 'webp'] as const;
   loading={loading}
   decoding="async"
   fetchpriority={fetchpriority}
+  pictureAttributes={pictureAttributes}
 />
